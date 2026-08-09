@@ -1,0 +1,18 @@
+
+EXECUTIVE SUMMARY
+
+Total Revenue: 698812.33
+
+Total Transactions: 149116
+
+Total Quantity Sold: 214470
+
+Best Store: Hell's Kitchen
+
+Best Product Category: Coffee
+
+Best Product Type: Barista Espresso
+
+Peak Sales Hour: 10
+
+Best Time Bucket: Morning
