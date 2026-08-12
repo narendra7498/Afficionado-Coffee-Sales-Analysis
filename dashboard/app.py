@@ -1,6 +1,29 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+from pathlib import Path
+
+# -----------------------------
+# Load Dataset
+# -----------------------------
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_PATH = BASE_DIR / "data" / "Feature_Engineered_Coffee_Data.xlsx"
+
+@st.cache_data
+def load_data():
+    try:
+        df = pd.read_excel(DATA_PATH)
+        return df
+    except Exception as e:
+        st.error(f"❌ Error Loading Dataset: {e}")
+        return pd.DataFrame()
+
+df = load_data()
+
+
+if df.empty:
+    st.stop()
 
 # -------------------------------------------------
 # Page Configuration
@@ -85,8 +108,8 @@ def load_data():
     try:
 
         df = pd.read_excel(
-            r"F:\Afficionado_Coffee_Project\data\Feature_Engineered_Coffee_Data.xlsx"
-        )
+          "data/Feature_Engineered_Coffee_Data.xlsx"
+    )
 
         return df
 
@@ -685,7 +708,7 @@ st.markdown(
     """
     <div style="text-align:center; color:#A9A9A9; font-size:15px; padding:10px;">
 
-    © 2026 <b>Narendra Harale</b> | Afficionado Coffee Dashboard
+    © 2026 <b>Narendra Maroti Harale</b> | Afficionado Coffee Dashboard
 
     <br><br>
     Developed using ❤️ Python • Pandas • Plotly • Streamlit
